@@ -1,131 +1,653 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
   <meta charset="UTF-8">
-  <title>Admin - Cadastro Simples</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Usuários | Sentinela</title>
+
   <style>
-    .btn-almoxarifado {
-      width: auto;
-      margin-top: 0;
-      padding: 10px 18px;
-      background: #7c3aed;
-      color: white;
-      border: none;
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+    :root {
+      --background: #101214;
+      --surface: #181c1f;
+      --surface-light: #202529;
+      --border: #30373b;
+      --text: #edf0f2;
+      --muted: #929da3;
+      --red: #d94b4b;
+      --red-hover: #ed5c5c;
+      --green: #55b987;
+      --purple: #9274d8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--background);
+      color: var(--text);
+      font-family: 'IBM Plex Sans', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      height: 72px;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: 1px;
+    }
+
+    .brand-icon {
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--red);
       border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
+      font-size: 23px;
+      font-weight: 700;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      box-shadow: 0 2px 6px rgba(124, 58, 237, 0.3);
-      transition: background 0.2s, transform 0.1s;
+      padding: 10px 15px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface-light);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .2s;
     }
-    .btn-almoxarifado:hover {
-      background: #6d28d9;
+
+    .btn:hover {
+      filter: brightness(1.15);
       transform: translateY(-1px);
     }
-    .btn-almoxarifado:active {
-      transform: translateY(0);
+
+    .btn-primary {
+      background: var(--red);
+      border-color: var(--red);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--red-hover);
+    }
+
+    .btn-almoxarifado {
+      background: #302844;
+      border-color: #51416e;
+      color: #d4c4ff;
+    }
+
+    .btn-almoxarifado:hover {
+      background: #40345a;
+    }
+
+    main {
+      width: min(1100px, 90%);
+      margin: 45px auto;
+    }
+
+    .page-header {
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      color: var(--red);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(25px, 4vw, 34px);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 370px) 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-header h2 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .panel-header p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .panel-body {
+      padding: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 19px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #cbd1d5;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px 13px;
+      background: #111518;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: .2s;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 2px rgba(217, 75, 75, .12);
+    }
+
+    input::placeholder {
+      color: #687279;
+    }
+
+    select option {
+      background: var(--surface);
+    }
+
+    .form-button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 5px;
+    }
+
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .counter {
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: #292f33;
+      color: var(--muted);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+    }
+
+    #listaUsuarios {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .usuario-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 15px;
+      background: #131719;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      transition: .2s;
+    }
+
+    .usuario-card:hover {
+      border-color: #555f65;
+    }
+
+    .usuario-info {
+      min-width: 0;
+    }
+
+    .usuario-info strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .usuario-info span {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .setor-badge {
+      flex-shrink: 0;
+      padding: 5px 9px;
+      background: #292f33;
+      border-radius: 4px;
+      color: #c5cdd1;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+    }
+
+    .empty-state {
+      padding: 35px 15px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px dashed var(--border);
+      border-radius: 7px;
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 7px;
+    }
+
+    .status-message {
+      display: none;
+      margin-bottom: 17px;
+      padding: 11px 13px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .status-success {
+      display: block;
+      background: rgba(85, 185, 135, .12);
+      border: 1px solid rgba(85, 185, 135, .3);
+      color: var(--green);
+    }
+
+    .status-error {
+      display: block;
+      background: rgba(217, 75, 75, .12);
+      border: 1px solid rgba(217, 75, 75, .3);
+      color: #ff8585;
+    }
+
+    footer {
+      width: min(1100px, 90%);
+      margin: 50px auto 25px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    @media (max-width: 750px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        padding: 0 5%;
+      }
+
+      .top-actions {
+        gap: 6px;
+      }
+
+      .top-actions .btn {
+        padding: 9px;
+        font-size: 11px;
+      }
+
+      .brand {
+        font-size: 15px;
+      }
+
+      main {
+        margin-top: 30px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .brand small {
+        font-size: 8px;
+      }
+
+      .top-actions .btn {
+        font-size: 0;
+      }
+
+      .top-actions .btn span {
+        font-size: 15px;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <div class="container">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
-      <a href="index.html" style="text-decoration:none;
-     color:#3498db; 
-    font-size:14px; display:inline-block;">← Voltar para o Login</a>
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <div class="brand-icon">+</div>
+      <div>
+        SENTINELA
+        <small>SISTEMA HOSPITALAR</small>
+      </div>
+    </a>
 
-      <button type="button" class="btn-almoxarifado" onclick="window.location.href='almoxarifado.html'">
-        📦 Acessar Almoxarifado
-      </button>
+    <div class="top-actions">
+      <a href="index.html" class="btn">
+        <span>←</span> Voltar
+      </a>
+
+      <a href="almoxarifado.html" class="btn btn-almoxarifado">
+        <span>▦</span> Almoxarifado
+      </a>
     </div>
+  </header>
 
-    <h2>👤 Cadastrar Usuário</h2>
+  <main>
 
-    <form id="formUsuario">
-      <input type="text" id="usuario" placeholder="Nome 
-    de Usuário
-     (Login)" required>
-      <input type="password" id="senha" placeholder="Senha" required>
+    <section class="page-header">
+      <div class="eyebrow">Administração / Controle de acesso</div>
+      <h1>Gerenciamento de usuários</h1>
+      <p class="subtitle">
+        Cadastre e consulte os usuários autorizados a acessar o sistema hospitalar.
+      </p>
+    </section>
 
+    <section class="content-grid">
 
-      <select id="tipo" required>
-        <option value="">Selecione o Setor</option>
-        <option value="atendimento">Atendimento</option>
-        <option value="triagem">Triagem</option>
-        <option value="medico">Médico</option>
-        <option value="almoxarifado">Almoxarifado</option>
-      </select>
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Cadastrar usuário</h2>
+          <p>Preencha os dados para criar um novo acesso.</p>
+        </div>
 
-      <button type="submit">Cadastrar Usuário</button>
-    </form>
+        <div class="panel-body">
 
-    <hr style="margin: 25px 0; border: none; border-top:
-   1px solid #ccc;">
+          <div id="mensagem" class="status-message"></div>
 
-    <h3>📋 Usuários Cadastrados</h3>
-    <div id="listaUsuarios"></div>
-  </div>
+          <form id="formUsuario">
+
+            <div class="form-group">
+              <label for="usuario">Nome de usuário</label>
+              <input
+                type="text"
+                id="usuario"
+                name="usuario"
+                placeholder="Digite o nome de usuário"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="senha">Senha de acesso</label>
+              <input
+                type="password"
+                id="senha"
+                name="senha"
+                placeholder="Digite uma senha"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="tipo">Setor de atuação</label>
+              <select id="tipo" name="tipo" required>
+                <option value="">Selecione um setor</option>
+                <option value="atendimento">Atendimento</option>
+                <option value="triagem">Triagem</option>
+                <option value="medico">Médico</option>
+                <option value="almoxarifado">Almoxarifado</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-button">
+              + Cadastrar usuário
+            </button>
+
+          </form>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header list-header">
+          <div>
+            <h2>Usuários cadastrados</h2>
+            <p>Contas registradas no sistema.</p>
+          </div>
+
+          <span class="counter" id="contadorUsuarios">0 usuários</span>
+        </div>
+
+        <div class="panel-body">
+          <div id="listaUsuarios">
+            <div class="empty-state">
+              <strong>Carregando usuários...</strong>
+              Aguarde enquanto buscamos os dados.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    SENTINELA © 2026 — SISTEMA HOSPITALAR DE PREVENÇÃO DE RISCOS
+  </footer>
 
   <script>
-    // 1. Cadastrar usuário ao enviar o formulário
-    document.getElementById("formUsuario").addEventListener
-      ("submit",
-        function (e) {
-          e.preventDefault();
+    const formUsuario = document.getElementById("formUsuario");
+    const listaUsuarios = document.getElementById("listaUsuarios");
+    const mensagem = document.getElementById("mensagem");
+    const contadorUsuarios = document.getElementById("contadorUsuarios");
 
-          const usuario = document.getElementById("usuario").value;
-          const senha = document.getElementById("senha").value;
-          const tipo = document.getElementById("tipo").value;
-
-          fetch("/usuarios", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ usuario, senha, tipo })
-          })
-            .then(res => res.json())
-            .then(dados => {
-              if (dados.erro) {
-                alert("Erro: " + dados.erro);
-              } else {
-                alert("Usuário cadastrado com sucesso!");
-                document.getElementById("formUsuario").reset();
-                carregarUsuarios();
-              }
-            });
-        });
-
-    // 2. Carregar e listar os usuários cadastrados
-    function carregarUsuarios() {
-      fetch("/usuarios")
-        .then(res => res.json())
-        .then(usuarios => {
-          const div = document.getElementById
-            ("listaUsuarios");
-          div.innerHTML = "";
-
-
-          usuarios.forEach(u => {
-            div.innerHTML += `
-            <div class="card">
-              <b>Usuário:</b> ${u.usuario} |
-               <b>Setor:</b> ${u.tipo}
-            </div>
-          `;
-          });
-        });
+    function mostrarMensagem(texto, tipo) {
+      mensagem.textContent = texto;
+      mensagem.className = "status-message " +
+        (tipo === "sucesso" ? "status-success" : "status-error");
     }
 
-    // Carrega a lista automaticamente ao abrir a página
+    function nomeSetor(tipo) {
+      const setores = {
+        atendimento: "Atendimento",
+        triagem: "Triagem",
+        medico: "Médico",
+        almoxarifado: "Almoxarifado"
+      };
+
+      return setores[tipo] || tipo || "Não informado";
+    }
+
+    // CADASTRAR USUÁRIO
+    formUsuario.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const usuario = document.getElementById("usuario").value.trim();
+      const senha = document.getElementById("senha").value;
+      const tipo = document.getElementById("tipo").value;
+
+      if (!usuario || !senha || !tipo) {
+        mostrarMensagem("Preencha todos os campos.", "erro");
+        return;
+      }
+
+      try {
+        const resposta = await fetch("/usuarios", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            usuario,
+            senha,
+            tipo
+          })
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+          throw new Error(dados.erro || dados.mensagem || "Erro ao cadastrar usuário.");
+        }
+
+        mostrarMensagem("Usuário cadastrado com sucesso!", "sucesso");
+
+        formUsuario.reset();
+
+        carregarUsuarios();
+
+      } catch (erro) {
+        console.error("Erro ao cadastrar usuário:", erro);
+        mostrarMensagem(
+          erro.message || "Não foi possível cadastrar o usuário.",
+          "erro"
+        );
+      }
+    });
+
+    // LISTAR USUÁRIOS
+    async function carregarUsuarios() {
+      try {
+        const resposta = await fetch("/usuarios");
+
+        if (!resposta.ok) {
+          throw new Error("Erro ao buscar usuários.");
+        }
+
+        const usuarios = await resposta.json();
+
+        listaUsuarios.innerHTML = "";
+
+        if (!Array.isArray(usuarios) || usuarios.length === 0) {
+          listaUsuarios.innerHTML = `
+            <div class="empty-state">
+              <strong>Nenhum usuário encontrado</strong>
+              Os usuários cadastrados aparecerão aqui.
+            </div>
+          `;
+
+          contadorUsuarios.textContent = "0 usuários";
+          return;
+        }
+
+        contadorUsuarios.textContent =
+          usuarios.length + (usuarios.length === 1 ? " usuário" : " usuários");
+
+        usuarios.forEach(function (item) {
+          const card = document.createElement("div");
+          card.className = "usuario-card";
+
+          const info = document.createElement("div");
+          info.className = "usuario-info";
+
+          const nome = document.createElement("strong");
+          nome.textContent = item.usuario || item.nome || "Usuário";
+
+          const setor = document.createElement("span");
+          setor.textContent = "Acesso do sistema";
+
+          const badge = document.createElement("div");
+          badge.className = "setor-badge";
+          badge.textContent = nomeSetor(item.tipo);
+
+          info.appendChild(nome);
+          info.appendChild(setor);
+
+          card.appendChild(info);
+          card.appendChild(badge);
+
+          listaUsuarios.appendChild(card);
+        });
+
+      } catch (erro) {
+        console.error("Erro ao carregar usuários:", erro);
+
+        listaUsuarios.innerHTML = `
+          <div class="empty-state">
+            <strong>Não foi possível carregar os usuários</strong>
+            Verifique a conexão com o servidor.
+          </div>
+        `;
+
+        contadorUsuarios.textContent = "Indisponível";
+      }
+    }
+
+    // CARREGAR AO ABRIR A PÁGINA
     carregarUsuarios();
   </script>
 
 </body>
-
 </html>
