@@ -6,109 +6,222 @@
 <title>Hospital Pro - Login</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap');
+
+  :root {
+    color-scheme: dark;
+
+    --bg: #0e0e10;
+    --surface: #151518;
+    --surface-2: #1c1c20;
+    --border: #2a2a30;
+    --side: #09090a;
+
+    --primary: #d4222f;
+    --primary-light: rgba(212, 34, 47, 0.14);
+    --danger: #e5484d;
+
+    --dark: #f5f5f6;
+    --slate-700: #e4e4e7;
+    --slate-600: #bdbdc4;
+    --slate-400: #8a8a94;
+
+    --radius: 14px;
+    --shadow-lg: 0 14px 34px rgba(0,0,0,0.45);
+    --font: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  }
+
+  * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+
+  button, input { font: inherit; }
+
   body {
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 100vh;
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 24px;
+    background: var(--side);
+    color: var(--slate-700);
+    font-family: var(--font);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow-x: hidden;
   }
+
+  /* faixas diagonais nos cantos, inspiradas no emblema */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(135deg, rgba(212, 34, 47, 0.32) 0 13%, transparent 13%),
+      linear-gradient(135deg, transparent 0 14.5%, rgba(212, 34, 47, 0.9) 14.5% 14.7%, transparent 14.7%),
+      linear-gradient(315deg, rgba(212, 34, 47, 0.26) 0 11%, transparent 11%),
+      linear-gradient(315deg, transparent 0 12.5%, rgba(212, 34, 47, 0.9) 12.5% 12.7%, transparent 12.7%),
+      var(--bg);
+    z-index: 0;
+  }
+
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
   .login-card {
-    background: #ffffff;
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
     width: 100%;
     max-width: 420px;
-    padding: 36px 30px;
-    border-radius: 16px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    padding: 36px 32px 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
   }
+
+  /* batimento cardíaco: assinatura da marca, na base do card */
+  .login-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 18px;
+    pointer-events: none;
+    opacity: 0.5;
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='18' viewBox='0 0 260 18'><path d='M0 12 H100 L106 12 L112 3 L120 17 L127 7 L132 12 H260' fill='none' stroke='%23d4222f' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'/></svg>") repeat-x left bottom;
+  }
+
   .login-header {
     text-align: center;
-    margin-bottom: 24px;
+    margin-bottom: 26px;
   }
+
+  .login-logo { width: 96px; height: 65px; margin: 0 auto 14px; }
+  .login-logo svg { display: block; width: 100%; height: 100%; }
+
   .login-header h2 {
-    margin: 8px 0 4px;
-    color: #0f172a;
-    font-size: 24px;
+    margin: 0 0 6px;
+    font-family: var(--serif);
+    font-weight: 400;
+    color: var(--dark);
+    font-size: 38px;
+    line-height: 1.1;
   }
+
   .login-header p {
-    color: #64748b;
+    color: var(--slate-400);
     font-size: 14px;
     margin: 0;
   }
-  .form-group {
-    margin-bottom: 16px;
-  }
+
+  .form-group { margin-bottom: 18px; }
+
   .form-group label {
     display: block;
     font-size: 13px;
     font-weight: 600;
-    color: #334155;
-    margin-bottom: 6px;
+    color: var(--slate-600);
+    margin-bottom: 7px;
   }
+
   .form-group input {
     width: 100%;
-    padding: 12px 14px;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 15px;
-    box-sizing: border-box;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--dark);
+    background: var(--bg);
+    min-height: 42px;
+    transition: border-color 0.15s, box-shadow 0.15s;
   }
+
+  .form-group input::placeholder { color: var(--slate-400); opacity: 0.75; }
+  .form-group input:hover { border-color: #3d3d45; }
+
   .form-group input:focus {
     outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(212, 34, 47, 0.22);
   }
+
   .btn-submit {
     width: 100%;
-    padding: 13px;
-    background: #2563eb;
-    color: #fff;
+    padding: 12px;
+    background: var(--primary);
+    color: #ffffff;
     border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 600;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
     cursor: pointer;
-    transition: background 0.2s;
-    margin-top: 10px;
+    margin-top: 6px;
+    transition: background 0.15s, transform 0.15s;
   }
-  .btn-submit:hover {
-    background: #1d4ed8;
-  }
+
+  .btn-submit:hover { background: #e5333f; }
+  .btn-submit:active { transform: translateY(1px); }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
   .error-msg {
     display: none;
-    padding: 10px;
-    margin-bottom: 16px;
-    background: #fee2e2;
-    border: 1px solid #f87171;
-    color: #b91c1c;
-    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--danger);
+    color: var(--slate-700);
+    border-radius: 12px;
     font-size: 13px;
-    text-align: center;
+    font-weight: 500;
+    text-align: left;
   }
+
   .quick-links {
     margin-top: 24px;
+    margin-bottom: 8px;
     padding-top: 18px;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid var(--border);
     text-align: center;
     font-size: 13px;
+    color: var(--slate-400);
   }
+
+  .quick-links span { color: var(--slate-400); }
+
   .quick-links a {
-    color: #2563eb;
+    color: var(--slate-600);
     text-decoration: none;
     font-weight: 500;
     margin: 0 6px;
+    transition: color 0.15s;
   }
-  .quick-links a:hover {
-    text-decoration: underline;
+
+  .quick-links a:hover { color: #ff8a92; text-decoration: underline; }
+
+  @media (max-width: 480px) {
+    .login-card { padding: 28px 22px 26px; }
+    .login-header h2 { font-size: 32px; }
   }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 <div class="login-card">
   <div class="login-header">
-    <div style="font-size: 40px;">🏥</div>
+    <div class="login-logo">
+      <svg viewBox="0 0 84 57" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M30 6 L34 2 H50 L54 6 V16 H68 L72 20 V36 L68 40 H54 V50 L50 54 H34 L30 50 V40 H16 L12 36 V20 L16 16 H30 Z" stroke="#f5f5f6" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M55.5 7 V15" stroke="#d4222f" stroke-width="2" stroke-linecap="round"/>
+        <path d="M28.5 41 V49" stroke="#d4222f" stroke-width="2" stroke-linecap="round"/>
+        <path d="M1 28 H35 L38 28 L42 15 L47 41 L51 23 L54 28 H83" stroke="#f5f5f6" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    </div>
     <h2>Hospital Pro</h2>
     <p>Acesse com suas credenciais do setor</p>
   </div>
@@ -130,7 +243,7 @@
   </form>
 
   <div class="quick-links">
-    <span style="color:#94a3b8; display:block; margin-bottom: 6px;">Acesso Rápido de Gestão:</span>
+    <span style="display:block; margin-bottom: 6px;">Acesso Rápido de Gestão:</span>
     <a href="admin.html">Painel Admin</a> •
     <a href="tv.html" target="_blank">Painel TV</a>
   </div>
