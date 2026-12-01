@@ -1,85 +1,524 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Pro - Painel Médico</title>
   <link rel="stylesheet" href="css/style.css">
   <style>
-    .btn-tv {
-      background: #28a745;
-      color: white;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 14px;
-      margin-top: 8px;
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap');
+
+    :root {
+      color-scheme: dark;
+
+      --bg: #0e0e10;
+      --surface: #151518;
+      --surface-2: #1c1c20;
+      --border: #2a2a30;
+      --ink: #0b0b0c;
+      --side: #09090a;
+
+      --primary: #d4222f;
+      --primary-dark: #b51a26;
+      --primary-light: rgba(212, 34, 47, 0.14);
+      --secondary: #ff6b75;
+      --lilac: #c9c9d1;
+      --rose: #ff8a92;
+
+      --success: #4cc38a;
+      --warning: #e8b45a;
+      --danger: #e5484d;
+      --risk-low: #4cc38a;
+      --risk-medium: #e8b45a;
+      --risk-high: #ff7a82;
+
+      --dark: #f5f5f6;
+      --white: #f5f5f6;
+      --slate-800: #151518;
+      --slate-700: #e4e4e7;
+      --slate-600: #bdbdc4;
+      --slate-500: #a3a3ac;
+      --slate-400: #8a8a94;
+      --slate-200: #2a2a30;
+      --slate-100: #1c1c20;
+
+      --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.25);
+      --shadow-md: 0 1px 0 rgba(255,255,255,0.03) inset, 0 8px 22px rgba(0,0,0,0.22);
+      --shadow-lg: 0 14px 34px rgba(0,0,0,0.45);
+      --font: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+      --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
     }
-    .btn-tv:hover { background: #1e7e34; }
-    .btn-abrir-tv {
-      background: #17a2b8;
-      color: white;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 5px;
-      font-size: 14px;
-      cursor: pointer;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+
+    button, input, select, textarea { font: inherit; }
+
+    /* ───────── Estrutura: menu lateral + área de trabalho ───────── */
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--slate-700);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 252px minmax(0, 1fr);
+      grid-template-rows: auto;
+      align-content: start;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
-    .btn-abrir-tv:hover { background: #117a8b; }
+
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+    /* ───────── Menu lateral ───────── */
+    .navbar {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: start;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--side);
+      color: var(--dark);
+      padding: 26px 16px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      border-right: 1px solid var(--border);
+      z-index: 50;
+    }
+
+    .navbar > * { position: relative; z-index: 1; }
+
+    .navbar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 12px;
+      height: 18px;
+      pointer-events: none;
+      opacity: 0.5;
+      background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='18' viewBox='0 0 260 18'><path d='M0 12 H100 L106 12 L112 3 L120 17 L127 7 L132 12 H260' fill='none' stroke='%23d4222f' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'/></svg>") repeat-x left bottom;
+    }
+
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 0 8px 22px;
+      border-bottom: 1px solid var(--border);
+      color: var(--dark);
+    }
+
+    .logo-icon { width: 84px; height: 57px; flex-shrink: 0; }
+    .logo-icon svg { display: block; width: 100%; height: 100%; }
+
+    .nav-brand h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      line-height: 1.25;
+    }
+
+    .nav-brand span {
+      font-size: 12px;
+      display: block;
+      color: var(--slate-400);
+      font-weight: 400;
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      flex: 1;
+      margin-top: 22px;
+    }
+
+    .nav-actions::before {
+      content: "Atalhos";
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-400);
+      padding: 0 12px 8px;
+    }
+
+    .btn-nav {
+      background: transparent;
+      color: var(--slate-600);
+      border: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      margin: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-nav:hover { background: var(--surface-2); color: var(--dark); }
+    .btn-nav svg { width: 18px; height: 18px; flex-shrink: 0; opacity: 0.85; }
+
+    .btn-nav-danger {
+      margin-top: auto;
+      color: #ff8a92;
+      background: rgba(212, 34, 47, 0.1);
+    }
+
+    .btn-nav-danger:hover { background: rgba(212, 34, 47, 0.22); color: #ffd0d3; }
+
+    /* ───────── Área de trabalho ───────── */
+    .container {
+      grid-column: 2;
+      grid-row: 1;
+      width: 100%;
+      max-width: 1360px;
+      margin: 0;
+      padding: 40px 40px 56px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .container::before {
+      content: "Painel médico";
+      display: block;
+      font-family: var(--serif);
+      font-size: 40px;
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--dark);
+      margin-bottom: 30px;
+    }
+
+    /* ───────── Consultório ───────── */
     .consultorio-input {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-      background: #f0f4ff;
-      padding: 10px 14px;
-      border-radius: 6px;
-      border: 1px solid #d0d8f0;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+      background: var(--surface);
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
     }
-    .consultorio-input label { font-weight: bold; }
+
+    .consultorio-input label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-600);
+    }
+
     .consultorio-input input {
-      width: 60px;
+      width: 72px;
       text-align: center;
+      font-family: var(--mono);
       font-size: 18px;
-      font-weight: bold;
-      padding: 4px 8px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
+      font-weight: 500;
+      padding: 6px 8px;
     }
+
+    .consultorio-input span {
+      color: var(--slate-400);
+      font-size: 13px;
+    }
+
+    /* ───────── Fila de pacientes ───────── */
+    #triagens {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    #triagens .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      padding: 20px 22px;
+      margin: 0;
+      color: var(--slate-600);
+      transition: border-color 0.15s;
+    }
+
+    #triagens .card:hover { border-color: #3d3d45; }
+
+    #triagens .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.1px;
+      color: var(--dark);
+      margin: 0 0 12px;
+    }
+
+    #triagens .card p {
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 0 0 6px;
+      color: var(--slate-600);
+    }
+
+    #triagens .card p b {
+      font-weight: 500;
+      color: var(--slate-400);
+    }
+
+    /* classificação de risco: etiqueta com ponto de status */
+    #triagens .card p > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-700);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    #triagens .card p > span::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    #triagens .card p > span[class*="vermelh" i]::before,
+    #triagens .card p > span[class*="alto" i]::before,
+    #triagens .card p > span[class*="emerg" i]::before { background: var(--risk-high); }
+
+    #triagens .card p > span[class*="amarel" i]::before,
+    #triagens .card p > span[class*="laranj" i]::before,
+    #triagens .card p > span[class*="medi" i]::before,
+    #triagens .card p > span[class*="médi" i]::before,
+    #triagens .card p > span[class*="urgen" i]::before { background: var(--risk-medium); }
+
+    #triagens .card p > span[class*="verde" i]::before,
+    #triagens .card p > span[class*="baixo" i]::before { background: var(--risk-low); }
+
+    #triagens .card p > span[class*="azul" i]::before { background: var(--lilac); }
+
+    #triagens .card > div { margin-top: 14px; }
+
+    /* ───────── Botões ───────── */
+    .container button {
+      padding: 9px 16px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 0;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .container button:hover { background: #e5333f; }
+    .container button:active { transform: translateY(1px); }
+
+    /* ação secundária: chamar na TV */
+    .btn-tv,
+    .container .btn-tv {
+      background: var(--surface-2);
+      color: var(--slate-700);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .btn-tv:hover,
+    .container .btn-tv:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: #ff8a92;
+    }
+
+    /* ───────── Consulta ───────── */
+    .consulta-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .consulta-panel h3 {
+      grid-column: 1 / -1;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.1px;
+      color: var(--dark);
+      margin: 0 0 2px;
+    }
+
+    .consulta-panel #medicacao,
+    .consulta-panel #obs,
+    .consulta-panel > button { grid-column: 1 / -1; }
+
+    .consulta-panel > button { justify-self: start; min-width: 200px; padding: 12px 20px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      margin: 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--dark);
+      background: var(--bg);
+      min-height: 42px;
+      box-shadow: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+
+    input::placeholder, textarea::placeholder { color: var(--slate-400); opacity: 0.75; }
+    input:hover, select:hover, textarea:hover { border-color: #3d3d45; }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(212, 34, 47, 0.22);
+    }
+
+    input[readonly] { color: var(--slate-600); background: var(--surface-2); cursor: default; }
+
+    select option { background: var(--surface); color: var(--dark); }
+    select option:disabled { color: var(--slate-400); }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--slate-400);
+      font-size: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* ───────── Responsivo ───────── */
+    @media (max-width: 980px) {
+      body { grid-template-columns: 1fr; grid-template-rows: none; }
+
+      .navbar {
+        grid-column: 1;
+        grid-row: auto;
+        position: static;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 16px 34px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-brand { flex-direction: row; align-items: center; padding: 0; border-bottom: none; }
+      .nav-brand span { display: none; }
+      .logo-icon { width: 64px; height: 44px; }
+      .nav-actions { flex-direction: row; flex-wrap: wrap; flex: none; margin: 0 0 0 auto; }
+      .nav-actions::before { display: none; }
+      .btn-nav-danger { margin-top: 0; }
+
+      .container { grid-column: 1; grid-row: auto; padding: 24px 16px 40px; }
+      .container::before { font-size: 32px; margin-bottom: 22px; }
+    }
+
+    @media (max-width: 640px) {
+      .consulta-panel { grid-template-columns: 1fr; padding: 18px; }
+      .consulta-panel > button { justify-self: stretch; }
+      #triagens { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 
 <body>
 
-<div class="container">
-
-  <!-- Cabeçalho com botão da TV -->
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-    <h2 style="margin:0;">🩺 Painel Médico</h2>
-    <button class="btn-abrir-tv" onclick="window.open('tv.html','_blank')">📺 Abrir Tela da TV</button>
+<!-- Menu lateral -->
+<header class="navbar">
+  <div class="nav-brand">
+    <div class="logo-icon">
+      <svg viewBox="0 0 84 57" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M30 6 L34 2 H50 L54 6 V16 H68 L72 20 V36 L68 40 H54 V50 L50 54 H34 L30 50 V40 H16 L12 36 V20 L16 16 H30 Z" stroke="#f5f5f6" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M55.5 7 V15" stroke="#d4222f" stroke-width="2" stroke-linecap="round"/>
+        <path d="M28.5 41 V49" stroke="#d4222f" stroke-width="2" stroke-linecap="round"/>
+        <path d="M1 28 H35 L38 28 L42 15 L47 41 L51 23 L54 28 H83" stroke="#f5f5f6" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Hospital Pro — Consultório Médico</h1>
+      <span>Atendimento clínico, prescrição e chamada de pacientes</span>
+    </div>
   </div>
+  <div class="nav-actions">
+    <button class="btn-nav btn-abrir-tv" onclick="window.open('tv.html','_blank')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg> Abrir Tela da TV
+    </button>
+    <a href="index.html" class="btn-nav btn-nav-danger">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg> Sair
+    </a>
+  </div>
+</header>
+
+<div class="container">
 
   <!-- Campo criado para informar o consultório e chamar o paciente na TV -->
   <div class="consultorio-input">
     <label>Meu Consultório:</label>
     <input type="text" id="consultorio-num" value="01">
-    <span style="color:#666; font-size:13px;">Este número será exibido na TV ao chamar o paciente.</span>
+    <span>Este número será exibido na TV ao chamar o paciente.</span>
   </div>
 
   <div id="triagens"></div>
 
-  <hr>
+  <div class="consulta-panel">
+    <h3>Consulta</h3>
 
-  <h3>Consulta</h3>
+    <input id="paciente" placeholder="Paciente" readonly>
+    <input id="diagnostico" placeholder="Diagnóstico">
 
-  <input id="paciente" placeholder="Paciente" readonly>
-  <input id="diagnostico" placeholder="Diagnóstico">
+    <select id="medicacao">
+      <option value="">Selecione a medicação</option>
+    </select>
 
-  <select id="medicacao">
-    <option value="">Selecione a medicação</option>
-  </select>
+    <textarea id="obs" placeholder="Observações"></textarea>
 
-  <textarea id="obs" placeholder="Observações"></textarea>
-
-  <button onclick="salvar()">Salvar</button>
+    <button onclick="salvar()">Salvar</button>
+  </div>
 
 </div>
 
@@ -97,7 +536,7 @@ function carregar() {
       div.innerHTML = "";
 
       if (data.length === 0) {
-        div.innerHTML = "<p style='color:#888; text-align:center;'>Nenhum paciente na fila.</p>";
+        div.innerHTML = "<div class='empty-state'>Nenhum paciente na fila.</div>";
         return;
       }
 
@@ -112,7 +551,7 @@ function carregar() {
             <p><b>Observação:</b> ${t.observacao || "Nenhuma"}</p>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button onclick="selecionar(${index})">Atender</button>
-              <button class="btn-tv" onclick="chamarNaTV('${t.nome}')">📺 Chamar na TV</button>
+              <button class="btn-tv" onclick="chamarNaTV('${t.nome}')">Chamar na TV</button>
             </div>
           </div>
         `;
@@ -134,7 +573,7 @@ function chamarNaTV(nome) {
   })
   .then(r => r.json())
   .then(() => {
-    alert("✅ " + nome + " foi chamado na TV para o Consultório " + consultorio + "!");
+    alert(nome + " foi chamado na TV para o Consultório " + consultorio + "!");
   });
 }
 
@@ -144,7 +583,7 @@ function selecionar(index) {
   document.getElementById("obs").value = t.observacao || "";
 
   if (t.alergia && t.alergia !== "Nenhuma") {
-    alert("⚠️ Paciente possui alergia: " + t.alergia);
+    alert("Atenção: paciente possui alergia: " + t.alergia);
   }
 }
 
@@ -156,7 +595,7 @@ function carregarMedicacoes() {
       select.innerHTML = `<option value="">Selecione a medicação</option>`;
 
       if (data.length === 0) {
-        select.innerHTML += `<option disabled>⚠️ Nenhuma medicação disponível em estoque</option>`;
+        select.innerHTML += `<option disabled>Nenhuma medicação disponível em estoque</option>`;
         return;
       }
 
@@ -170,10 +609,10 @@ function carregarMedicacoes() {
 
         if (qtd !== null) {
           let badge = "";
-          if (qtd === 0) { badge = " 🚫 Esgotado"; option.disabled = true; }
-          else if (qtd <= 5)  badge = ` 🔴 (${qtd} restantes)`;
-          else if (qtd <= 10) badge = ` 🟡 (${qtd} restantes)`;
-          else                badge = ` 🟢 (${qtd} em estoque)`;
+          if (qtd === 0) { badge = " — Esgotado"; option.disabled = true; }
+          else if (qtd <= 5)  badge = ` — ${qtd} restantes (crítico)`;
+          else if (qtd <= 10) badge = ` — ${qtd} restantes (baixo)`;
+          else                badge = ` — ${qtd} em estoque`;
           option.textContent = nome + badge;
         } else {
           option.textContent = nome;
@@ -184,7 +623,7 @@ function carregarMedicacoes() {
     })
     .catch(() => {
       const select = document.getElementById("medicacao");
-      select.innerHTML = `<option disabled>❌ Erro ao carregar medicações</option>`;
+      select.innerHTML = `<option disabled>Erro ao carregar medicações</option>`;
     });
 }
 
