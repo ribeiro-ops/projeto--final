@@ -6,242 +6,339 @@
   <title>Hospital Pro - Recepção & Atendimento</title>
   <link rel="stylesheet" href="css/style.css">
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap');
+
     :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --primary-light: #eff6ff;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --dark: #0f172a;
-      --slate-700: #334155;
-      --slate-500: #64748b;
-      --slate-400: #94a3b8;
-      --slate-200: #e2e8f0;
-      --slate-100: #f8fafc;
-      --radius: 10px;
+      color-scheme: dark;
+
+      --bg: #0e0e10;
+      --surface: #151518;
+      --surface-2: #1c1c20;
+      --border: #2a2a30;
+      --ink: #0b0b0c;
+      --side: #09090a;
+
+      --primary: #d4222f;
+      --primary-dark: #b51a26;
+      --primary-light: rgba(212, 34, 47, 0.14);
+      --secondary: #ff6b75;
+      --lilac: #c9c9d1;
+      --rose: #ff8a92;
+
+      --success: #4cc38a;
+      --warning: #e8b45a;
+      --danger: #e5484d;
+      --risk-low: #4cc38a;
+      --risk-medium: #e8b45a;
+      --risk-high: #ff7a82;
+
+      --dark: #f5f5f6;
+      --white: #f5f5f6;
+      --slate-800: #151518;
+      --slate-700: #e4e4e7;
+      --slate-600: #bdbdc4;
+      --slate-500: #a3a3ac;
+      --slate-400: #8a8a94;
+      --slate-200: #2a2a30;
+      --slate-100: #1c1c20;
+
+      --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.25);
+      --shadow-md: 0 1px 0 rgba(255,255,255,0.03) inset, 0 8px 22px rgba(0,0,0,0.22);
+      --shadow-lg: 0 14px 34px rgba(0,0,0,0.45);
+      --font: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+      --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
     }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+
+    button, input, select { font: inherit; }
+
+    /* ───────── Estrutura: menu lateral + área de trabalho ───────── */
     body {
-      background: #f1f5f9;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--slate-700);
+      min-height: 100vh;
       margin: 0;
       padding: 0;
-      color: var(--slate-700);
+      display: grid;
+      grid-template-columns: 252px minmax(0, 1fr);
+      grid-template-rows: auto;
+      align-content: start;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Container */
-    .container {
-      width: 92%;
-      max-width: 1100px;
-      margin: 24px auto 40px;
-      background: #ffffff;
-      padding: 28px 32px;
-      border-radius: 14px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      border: 1px solid var(--slate-200);
-    }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 
-    /* Header */
-    .atendimento-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 24px;
-      padding-bottom: 18px;
-      border-bottom: 1.5px solid var(--slate-200);
-    }
-
-    .header-title-group h2 {
-      margin: 0;
-      font-size: 24px;
-      font-weight: 700;
+    /* ───────── Menu lateral ───────── */
+    .navbar {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: start;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--side);
       color: var(--dark);
+      padding: 26px 16px 44px;
       display: flex;
-      align-items: center;
-      gap: 10px;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      border-right: 1px solid var(--border);
+      z-index: 50;
     }
 
-    .header-title-group p {
-      margin: 4px 0 0;
-      font-size: 14px;
-      color: var(--slate-500);
+    .navbar > * { position: relative; z-index: 1; }
+
+    .navbar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 12px;
+      height: 18px;
+      pointer-events: none;
+      opacity: 0.5;
+      background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='18' viewBox='0 0 260 18'><path d='M0 12 H100 L106 12 L112 3 L120 17 L127 7 L132 12 H260' fill='none' stroke='%23d4222f' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'/></svg>") repeat-x left bottom;
     }
 
-    .header-actions {
+    .nav-brand {
       display: flex;
-      gap: 10px;
-      align-items: center;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 0 8px 22px;
+      border-bottom: 1px solid var(--border);
+      color: var(--dark);
     }
 
-    .btn-abrir-tv {
-      background: #17a2b8;
-      color: white;
+    .logo-icon { width: 84px; height: 57px; flex-shrink: 0; }
+    .logo-icon svg { display: block; width: 100%; height: 100%; }
+
+    .nav-brand h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      line-height: 1.25;
+    }
+
+    .nav-brand span {
+      font-size: 12px;
+      display: block;
+      color: var(--slate-400);
+      font-weight: 400;
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      flex: 1;
+      margin-top: 22px;
+    }
+
+    .nav-actions::before {
+      content: "Atalhos";
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-400);
+      padding: 0 12px 8px;
+    }
+
+    .btn-nav {
+      background: transparent;
+      color: var(--slate-600);
       border: none;
-      padding: 9px 16px;
-      border-radius: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
       font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.2s;
-    }
-
-    .btn-abrir-tv:hover {
-      background: #138496;
-    }
-
-    .btn-logout {
-      background: #e2e8f0;
-      color: var(--slate-700);
-      border: none;
-      padding: 9px 14px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
+      text-align: left;
       cursor: pointer;
       text-decoration: none;
-      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      transition: background 0.15s, color 0.15s;
     }
 
-    .btn-logout:hover {
-      background: #cbd5e1;
+    .btn-nav:hover { background: var(--surface-2); color: var(--dark); }
+    .btn-nav svg { width: 18px; height: 18px; flex-shrink: 0; opacity: 0.85; }
+
+    .btn-nav-danger {
+      margin-top: auto;
+      color: #ff8a92;
+      background: rgba(212, 34, 47, 0.1);
     }
 
-    /* Grid Layout */
+    .btn-nav-danger:hover { background: rgba(212, 34, 47, 0.22); color: #ffd0d3; }
+
+    /* ───────── Área de trabalho ───────── */
+    .container {
+      grid-column: 2;
+      grid-row: 1;
+      width: 100%;
+      max-width: 1360px;
+      margin: 0;
+      padding: 40px 40px 56px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .container::before {
+      content: "Recepção e atendimento";
+      display: block;
+      font-family: var(--serif);
+      font-size: 40px;
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--dark);
+      margin-bottom: 30px;
+    }
+
+    /* ───────── Grade ───────── */
     .atendimento-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
+      grid-template-columns: 380px minmax(0, 1fr);
+      gap: 24px;
       align-items: start;
     }
 
-    @media (max-width: 860px) {
-      .atendimento-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Card Panels */
+    /* ───────── Cards ───────── */
     .panel {
-      background: #ffffff;
-      border: 1px solid var(--slate-200);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      box-shadow: var(--shadow-md);
+      padding: 24px;
     }
 
     .panel-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
+      letter-spacing: -0.1px;
       color: var(--dark);
-      margin: 0 0 18px;
+      margin: 0 0 20px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
-    /* Form Styles */
-    .form-group {
-      margin-bottom: 16px;
-    }
+    /* ───────── Formulário ───────── */
+    .form-group { margin-bottom: 18px; }
 
     .form-group label {
       display: block;
       font-size: 13px;
       font-weight: 600;
-      color: var(--slate-700);
-      margin-bottom: 6px;
+      color: var(--slate-600);
+      margin-bottom: 7px;
     }
 
-    .form-group label small {
-      font-weight: 400;
-      color: var(--slate-400);
-    }
+    .form-group label small { font-weight: 400; color: var(--slate-400); }
 
     input, select {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 14px;
       margin-top: 0;
-      border-radius: 8px;
-      border: 1.5px solid var(--slate-200);
-      font-size: 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 14px;
       font-family: inherit;
       color: var(--dark);
-      box-sizing: border-box;
-      background: #ffffff;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      background: var(--bg);
+      min-height: 42px;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
+
+    input::placeholder { color: var(--slate-400); opacity: 0.75; }
+    input:hover, select:hover { border-color: #3d3d45; }
 
     input:focus, select:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      box-shadow: 0 0 0 3px rgba(212, 34, 47, 0.22);
     }
 
-    /* File upload box */
+    select option { background: var(--surface); color: var(--dark); }
+
+    /* Envio de arquivo */
     .file-upload-box {
-      border: 1.5px dashed var(--slate-200);
-      background: var(--slate-100);
-      padding: 14px;
-      border-radius: 8px;
+      border: 1px dashed var(--border);
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 10px;
       text-align: center;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: border-color 0.15s, background 0.15s;
     }
 
-    .file-upload-box:hover {
-      border-color: var(--primary);
-      background: var(--primary-light);
-    }
+    .file-upload-box:hover { border-color: var(--primary); background: var(--surface-2); }
 
     .file-upload-box input[type="file"] {
       border: none;
       padding: 4px;
+      min-height: 0;
       background: transparent;
+      color: var(--slate-600);
       cursor: pointer;
       font-size: 13px;
+      box-shadow: none;
     }
 
-    /* Submit Button */
+    .file-upload-box input[type="file"]::file-selector-button {
+      background: var(--surface-2);
+      color: var(--slate-700);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      margin-right: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Botão principal */
     .btn-cadastrar {
       width: 100%;
-      padding: 14px;
-      background: #28a745;
-      color: white;
+      padding: 12px;
+      background: var(--primary);
+      color: #ffffff;
       border: none;
-      border-radius: 8px;
-      font-size: 16px;
+      border-radius: 10px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 12px;
+      margin-top: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: background 0.2s, transform 0.1s;
-      box-shadow: 0 4px 12px rgba(40, 167, 69, 0.25);
+      transition: background 0.15s, transform 0.15s;
     }
 
-    .btn-cadastrar:hover {
-      background: #218838;
-      transform: translateY(-1px);
-    }
+    .btn-cadastrar:hover { background: #e5333f; }
+    .btn-cadastrar:active { transform: translateY(1px); }
+    .btn-cadastrar:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .btn-cadastrar:active {
-      transform: translateY(0);
-    }
-
-    /* Alert Banner */
+    /* Aviso de sucesso */
     .alert-banner {
       display: none;
-      padding: 12px 16px;
-      border-radius: 8px;
+      padding: 14px 18px;
+      border-radius: 12px;
       font-size: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       font-weight: 500;
     }
 
@@ -249,40 +346,42 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--success);
+      color: var(--slate-700);
     }
 
-    /* Right column: Recent Patients */
+    .alert-banner strong { color: var(--dark); font-weight: 600; }
+
+    /* ───────── Lista de pacientes ───────── */
     .fila-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .btn-refresh {
-      background: #6c757d;
-      color: white;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--slate-700);
+      padding: 6px 11px;
+      border-radius: 8px;
       cursor: pointer;
       font-size: 12px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: background 0.2s;
+      transition: all 0.15s;
     }
 
-    .btn-refresh:hover {
-      background: #5a6268;
-    }
+    .btn-refresh:hover { background: var(--primary-light); border-color: var(--primary); color: #ff8a92; }
 
     .pacientes-lista {
-      max-height: 440px;
+      max-height: 520px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -291,90 +390,143 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--slate-100);
-      border: 1px solid var(--slate-200);
-      border-radius: 8px;
-      padding: 12px 14px;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
       margin-bottom: 10px;
-      transition: all 0.2s;
+      transition: border-color 0.15s;
     }
 
-    .paciente-item:hover {
-      background: #f1f5f9;
-      border-color: #cbd5e1;
-    }
+    .paciente-item:hover { border-color: #3d3d45; }
 
     .paciente-info strong {
       display: block;
       color: var(--dark);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
-      margin-bottom: 3px;
+      line-height: 1.25;
+      margin-bottom: 5px;
     }
 
     .paciente-meta {
       font-size: 12px;
-      color: var(--slate-500);
+      color: var(--slate-400);
+      font-family: var(--mono);
       display: flex;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 10px;
       align-items: center;
     }
 
-    .tag-tipo {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-
-    .tag-convenio {
-      background: #e0e7ff;
-      color: #3730a3;
-    }
-
-    .tag-particular {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
+    /* Etiquetas com ponto de status */
+    .tag-tipo,
     .badge-status {
-      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-family: var(--font);
+      font-size: 12px;
       font-weight: 600;
-      padding: 4px 8px;
-      border-radius: 6px;
-      background: #dbeafe;
-      color: #1e40af;
+      color: var(--slate-700);
+      background: var(--bg);
+      border: 1px solid var(--border);
       white-space: nowrap;
     }
 
+    .tag-tipo::before,
+    .badge-status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .tag-convenio::before   { background: var(--lilac); }
+    .tag-particular::before { background: var(--warning); }
+    .badge-status::before   { background: var(--warning); }
+
     .empty-state {
       text-align: center;
-      padding: 30px 10px;
+      padding: 40px 20px;
       color: var(--slate-400);
       font-size: 14px;
     }
+
+    /* ───────── Responsivo ───────── */
+    @media (max-width: 1100px) {
+      .atendimento-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 980px) {
+      body { grid-template-columns: 1fr; grid-template-rows: none; }
+
+      .navbar {
+        grid-column: 1;
+        grid-row: auto;
+        position: static;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 16px 34px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-brand { flex-direction: row; align-items: center; padding: 0; border-bottom: none; }
+      .nav-brand span { display: none; }
+      .logo-icon { width: 64px; height: 44px; }
+      .nav-actions { flex-direction: row; flex-wrap: wrap; flex: none; margin: 0 0 0 auto; }
+      .nav-actions::before { display: none; }
+      .btn-nav-danger { margin-top: 0; }
+
+      .container { grid-column: 1; grid-row: auto; padding: 24px 16px 40px; }
+      .container::before { font-size: 32px; margin-bottom: 22px; }
+    }
+
+    @media (max-width: 520px) {
+      .panel { padding: 18px; }
+      .paciente-item { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
 
-<div class="container">
-
-  <!-- Header -->
-  <div class="atendimento-header">
-    <div class="header-title-group">
-      <h2><span>📋</span> Recepção & Atendimento</h2>
-      <p>Entrada e cadastro de pacientes para encaminhamento à triagem</p>
+<!-- Menu lateral -->
+<header class="navbar">
+  <div class="nav-brand">
+    <div class="logo-icon">
+      <svg viewBox="0 0 84 57" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M30 6 L34 2 H50 L54 6 V16 H68 L72 20 V36 L68 40 H54 V50 L50 54 H34 L30 50 V40 H16 L12 36 V20 L16 16 H30 Z" stroke="#f5f5f6" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M55.5 7 V15" stroke="#d4222f" stroke-width="2" stroke-linecap="round"/>
+        <path d="M28.5 41 V49" stroke="#d4222f" stroke-width="2" stroke-linecap="round"/>
+        <path d="M1 28 H35 L38 28 L42 15 L47 41 L51 23 L54 28 H83" stroke="#f5f5f6" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
     </div>
-    <div class="header-actions">
-      <button class="btn-abrir-tv" onclick="window.open('tv.html','_blank')">
-        📺 Abrir Tela da TV
-      </button>
-      <a href="index.html" class="btn-logout">
-        🚪 Sair
-      </a>
+    <div>
+      <h1>Hospital Pro — Recepção</h1>
+      <span>Entrada e cadastro de pacientes para encaminhamento à triagem</span>
     </div>
   </div>
+  <div class="nav-actions">
+    <button class="btn-nav btn-abrir-tv" onclick="window.open('tv.html','_blank')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg> Abrir Tela da TV
+    </button>
+    <a href="index.html" class="btn-nav btn-nav-danger btn-logout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg> Sair
+    </a>
+  </div>
+</header>
+
+<div class="container">
 
   <!-- Notificação de Sucesso -->
   <div id="msgSucesso" class="alert-banner"></div>
@@ -384,9 +536,7 @@
 
     <!-- Coluna 1: Formulário de Cadastro -->
     <div class="panel">
-      <h3 class="panel-title">
-        <span>👤</span> Dados do Paciente
-      </h3>
+      <h3 class="panel-title">Dados do Paciente</h3>
 
       <div class="form-group">
         <label for="nome">Nome Completo</label>
@@ -414,18 +564,16 @@
       </div>
 
       <button id="btnCadastrar" class="btn-cadastrar" onclick="cadastrar()">
-        <span>✅</span> Cadastrar Paciente
+        Cadastrar Paciente
       </button>
     </div>
 
     <!-- Coluna 2: Fila Recente de Atendimento -->
     <div class="panel">
       <div class="fila-header">
-        <h3 class="panel-title" style="margin: 0;">
-          <span>🕒</span> Cadastrados Recentemente
-        </h3>
+        <h3 class="panel-title" style="margin: 0;">Cadastrados Recentemente</h3>
         <button class="btn-refresh" onclick="carregarPacientes()" title="Atualizar lista">
-          🔄 Atualizar
+          Atualizar
         </button>
       </div>
 
@@ -487,7 +635,7 @@ function cadastrar() {
   .then(data => {
     // Alerta visual moderno
     msgSucesso.className = "alert-banner success";
-    msgSucesso.innerHTML = `<span>✅</span> Paciente <strong>${data.nome}</strong> cadastrado com sucesso e encaminhado para a Triagem!`;
+    msgSucesso.innerHTML = `<span>Paciente <strong>${data.nome}</strong> cadastrado com sucesso e encaminhado para a Triagem!</span>`;
     msgSucesso.style.display = "flex";
 
     // Limpa campos do formulário
@@ -511,7 +659,7 @@ function cadastrar() {
   })
   .finally(() => {
     btn.disabled = false;
-    btn.innerHTML = "<span>✅</span> Cadastrar Paciente";
+    btn.innerHTML = "Cadastrar Paciente";
   });
 }
 
@@ -543,7 +691,7 @@ function carregarPacientes() {
             </div>
             <div>
               <span class="badge-status">
-                ⏳ Aguardando Triagem
+                Aguardando Triagem
               </span>
             </div>
           </div>
