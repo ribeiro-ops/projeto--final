@@ -6,961 +6,820 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hospital Pro — Almoxarifado & Estoque</title>
   <style>
-    
-:root {
-  --primary: #39b9c8;
-  --primary-dark: #2495a5;
-  --primary-light: rgba(57, 185, 200, .12);
-  --success: #31b889;
-  --success-light: rgba(49, 184, 137, .13);
-  --danger: #e16b75;
-  --warning: #e3ad57;
-  --dark: #0b1420;
-  --slate-700: #d5e0eb;
-  --slate-600: #a6b7c8;
-  --slate-400: #788da2;
-  --slate-200: #263849;
-  --slate-100: #1a2a39;
-  --white: #111f2d;
-  --radius: 13px;
-  --shadow-sm: 0 4px 14px rgba(0, 0, 0, .14);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, .22);
-  --shadow-lg: 0 22px 55px rgba(0, 0, 0, .38);
-  --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: var(--font);
-  background: #0a131e;
-  background-image:
-    radial-gradient(ellipse at 15% 0%, rgba(41, 111, 132, .13), transparent 38%),
-    radial-gradient(ellipse at 100% 30%, rgba(39, 76, 111, .10), transparent 34%);
-  color: var(--slate-700);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  line-height: 1.5;
-}
-
-button, input, select {
-  font: inherit;
-}
-
-button {
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* NAVBAR */
-
-.navbar {
-  background: rgba(12, 25, 37, .96);
-  color: #f2f7fb;
-  padding: 15px clamp(18px, 4vw, 42px);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 18px;
-  border-bottom: 1px solid rgba(104, 151, 173, .18);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, .22);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  backdrop-filter: blur(14px);
-}
-
-.nav-brand {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  text-decoration: none;
-  color: #f2f7fb;
-  min-width: 0;
-}
-
-.logo-icon {
-  font-size: 23px;
-  background: rgba(57, 185, 200, .12);
-  border: 1px solid rgba(57, 185, 200, .25);
-  color: #72d5df;
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.nav-brand h1 {
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: .1px;
-}
-
-.nav-brand span {
-  font-size: 11px;
-  color: #8fa5b8;
-  display: block;
-  margin-top: 2px;
-}
-
-.nav-user {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.user-pill {
-  background: rgba(57, 185, 200, .10);
-  border: 1px solid rgba(57, 185, 200, .25);
-  color: #8de0e7;
-  padding: 7px 13px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.btn-nav {
-  background: #172a3a;
-  color: #cbd8e4;
-  border: 1px solid #304659;
-  padding: 8px 13px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: .2s ease;
-}
-
-.btn-nav:hover {
-  background: #20394d;
-  border-color: #4a7185;
-  color: #fff;
-  transform: translateY(-1px);
-}
-
-/* CONTAINER */
-
-.container {
-  max-width: 1460px;
-  width: min(95%, 1460px);
-  margin: 28px auto 44px;
-  flex: 1;
-}
-
-/* CARDS DE ESTATÍSTICAS */
-
-.stats-bar {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 15px;
-  margin-bottom: 22px;
-}
-
-.stat-card {
-  background: linear-gradient(145deg, #142535, #101e2b);
-  border: 1px solid #263b4c;
-  border-radius: var(--radius);
-  padding: 18px 19px;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
-  min-width: 0;
-}
-
-.stat-card:hover {
-  transform: translateY(-2px);
-  border-color: #3b6071;
-  box-shadow: var(--shadow-md);
-}
-
-.stat-icon {
-  font-size: 22px;
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  background: rgba(57, 185, 200, .12);
-}
-
-.stat-icon.purple {
-  background: rgba(57, 185, 200, .13);
-}
-
-.stat-icon.green {
-  background: rgba(49, 184, 137, .13);
-}
-
-.stat-icon.orange {
-  background: rgba(227, 173, 87, .13);
-}
-
-.stat-icon.red {
-  background: rgba(225, 107, 117, .13);
-}
-
-.stat-value {
-  font-size: 27px;
-  font-weight: 750;
-  color: #f0f6fb;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-.stat-label {
-  font-size: 11px;
-  color: #8da2b5;
-  margin-top: 5px;
-}
-
-/* ORGANIZAÇÃO PRINCIPAL */
-
-.main-grid {
-  display: grid;
-  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
-  gap: 20px;
-  align-items: start;
-}
-
-/* CARDS */
-
-.card {
-  background: #111f2d;
-  border: 1px solid #263b4c;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-}
-
-.card-header {
-  padding: 16px 20px;
-  border-bottom: 1px solid #263849;
-  background: #142433;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.card-header h2 {
-  font-size: 14px;
-  font-weight: 700;
-  color: #e6eef5;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.card-body {
-  padding: 20px;
-}
-
-/* FORMULÁRIOS */
-
-.form-group {
-  margin-bottom: 15px;
-}
-
-.form-group label {
-  display: block;
-  font-size: 12px;
-  font-weight: 650;
-  color: #c5d3df;
-  margin-bottom: 7px;
-}
-
-.form-group label small {
-  font-weight: 400;
-  color: #8197aa;
-}
-
-.form-control,
-.search-input {
-  width: 100%;
-  padding: 11px 13px;
-  border: 1px solid #304658;
-  border-radius: 8px;
-  font-size: 13px;
-  font-family: inherit;
-  color: #e5edf4;
-  transition: .2s ease;
-  background: #0c1925;
-  min-height: 42px;
-}
-
-.form-control::placeholder,
-.search-input::placeholder {
-  color: #71879a;
-}
-
-.form-control:focus,
-.search-input:focus {
-  outline: none;
-  border-color: #39b9c8;
-  box-shadow: 0 0 0 3px rgba(57, 185, 200, .12);
-}
-
-.form-control option {
-  background: #142433;
-  color: #e5edf4;
-}
-
-/* BOTÕES */
-
-.btn-full {
-  width: 100%;
-  padding: 12px 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  border: 1px solid transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  transition: .2s ease;
-}
-
-.btn-purple {
-  background: linear-gradient(135deg, #279bab, #237f91);
-  color: #f4fcfd;
-  border-color: rgba(111, 218, 226, .18);
-  box-shadow: 0 5px 16px rgba(28, 139, 154, .18);
-}
-
-.btn-purple:hover {
-  background: linear-gradient(135deg, #31adbb, #278c9c);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(28, 139, 154, .25);
-}
-
-.btn-purple:active {
-  transform: translateY(0);
-}
-
-/* ABAS */
-
-.entrada-tabs {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.tab-btn {
-  flex: 1;
-  padding: 10px 8px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 650;
-  cursor: pointer;
-  border: 1px solid #304658;
-  background: #172838;
-  color: #9fb1c1;
-  transition: .2s ease;
-  text-align: center;
-}
-
-.tab-btn:hover {
-  border-color: #4a6a7d;
-  color: #dce8f1;
-}
-
-.tab-btn.active {
-  background: rgba(57, 185, 200, .12);
-  border-color: #329eac;
-  color: #83dbe2;
-}
-
-/* BUSCA E FILTROS */
-
-.search-bar {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.search-input {
-  flex: 1;
-}
-
-.btn-sm {
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 650;
-  cursor: pointer;
-  border: 1px solid transparent;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: .2s ease;
-  white-space: nowrap;
-}
-
-.btn-secondary {
-  background: #1b2d3d;
-  color: #c1cfdb;
-  border-color: #304658;
-}
-
-.btn-secondary:hover {
-  background: #263d50;
-  border-color: #456276;
-  color: #fff;
-}
-
-.btn-success {
-  background: rgba(49, 184, 137, .16);
-  color: #72dcb5;
-  border-color: rgba(49, 184, 137, .28);
-}
-
-.btn-success:hover {
-  background: rgba(49, 184, 137, .25);
-}
-
-.btn-danger-sm {
-  background: rgba(225, 107, 117, .12);
-  color: #f08b94;
-  border-color: rgba(225, 107, 117, .25);
-}
-
-.btn-danger-sm:hover {
-  background: rgba(225, 107, 117, .22);
-}
-
-.filter-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-bottom: 15px;
-}
-
-.chip {
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 650;
-  cursor: pointer;
-  border: 1px solid #304658;
-  transition: .2s ease;
-  background: #172838;
-  color: #9fb1c1;
-}
-
-.chip:hover {
-  background: #203649;
-  color: #dce8f1;
-}
-
-.chip.active {
-  background: rgba(57, 185, 200, .15);
-  color: #8de0e7;
-  border-color: #329eac;
-}
-
-/* TABELA DE ESTOQUE */
-
-.estoque-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 650px;
-}
-
-.estoque-table th {
-  background: #172838;
-  padding: 12px 14px;
-  font-size: 10px;
-  font-weight: 750;
-  text-transform: uppercase;
-  letter-spacing: .7px;
-  color: #8da4b7;
-  border-bottom: 1px solid #304658;
-  text-align: left;
-}
-
-.estoque-table td {
-  padding: 13px 14px;
-  border-bottom: 1px solid #223545;
-  font-size: 12px;
-  vertical-align: middle;
-  color: #bdcbd7;
-}
-
-.estoque-table tr:last-child td {
-  border-bottom: none;
-}
-
-.estoque-table tbody tr {
-  transition: background .15s ease;
-}
-
-.estoque-table tbody tr:hover td {
-  background: rgba(57, 185, 200, .045);
-}
-
-.med-name {
-  font-weight: 700;
-  color: #e3edf5;
-}
-
-.med-cat {
-  font-size: 11px;
-  color: #8197aa;
-  margin-top: 3px;
-}
-
-.stock-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 750;
-}
-
-.stock-ok {
-  background: rgba(49, 184, 137, .14);
-  color: #72dcb5;
-}
-
-.stock-low {
-  background: rgba(227, 173, 87, .14);
-  color: #edc27e;
-}
-
-.stock-critical {
-  background: rgba(225, 107, 117, .15);
-  color: #f08b94;
-}
-
-.stock-empty {
-  background: #263849;
-  color: #a0b0bf;
-}
-
-.action-row {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  justify-content: flex-end;
-}
-
-/* ALERTAS */
-
-.alerta-estoque {
-  background: rgba(227, 173, 87, .10);
-  border: 1px solid rgba(227, 173, 87, .28);
-  border-radius: 9px;
-  padding: 12px 15px;
-  margin-bottom: 18px;
-  font-size: 12px;
-  color: #edc27e;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* HISTÓRICO */
-
-.hist-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid #223545;
-}
-
-.hist-item:last-child {
-  border-bottom: none;
-}
-
-.hist-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  flex-shrink: 0;
-  background: #1b3040;
-}
-
-.hist-icon.entrada {
-  background: rgba(49, 184, 137, .13);
-  color: #72dcb5;
-}
-
-.hist-icon.remocao {
-  background: rgba(225, 107, 117, .13);
-  color: #f08b94;
-}
-
-.hist-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.hist-med {
-  font-weight: 700;
-  color: #dce7ef;
-  font-size: 12px;
-}
-
-.hist-sub {
-  font-size: 11px;
-  color: #8197aa;
-  margin-top: 3px;
-}
-
-.hist-qty-pos {
-  font-size: 12px;
-  font-weight: 750;
-  color: #72dcb5;
-  white-space: nowrap;
-}
-
-.hist-qty-neg {
-  font-size: 12px;
-  font-weight: 750;
-  color: #f08b94;
-  white-space: nowrap;
-}
-
-/* NOTIFICAÇÕES */
-
-.toast {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  padding: 13px 18px;
-  border-radius: 10px;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  box-shadow: var(--shadow-lg);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  z-index: 200;
-  transform: translateY(120px);
-  opacity: 0;
-  transition: all .3s cubic-bezier(.16, 1, .3, 1);
-  max-width: min(380px, calc(100vw - 32px));
-}
-
-.toast.show {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.toast-success {
-  background: #168b69;
-}
-
-.toast-error {
-  background: #b94e5b;
-}
-
-.toast-warning {
-  background: #a9782e;
-}
-
-/* ESTADO VAZIO */
-
-.empty-state {
-  text-align: center;
-  padding: 38px 20px;
-  color: #8197aa;
-}
-
-.empty-icon {
-  font-size: 34px;
-  margin-bottom: 10px;
-  opacity: .8;
-}
-
-/* MODAL */
-
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(2, 8, 14, .76);
-  backdrop-filter: blur(5px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-  padding: 18px;
-}
-
-.modal-overlay.open {
-  display: flex;
-}
-
-.modal-box {
-  background: #142433;
-  border: 1px solid #355064;
-  border-radius: 15px;
-  padding: 26px;
-  width: 90%;
-  max-width: 420px;
-  box-shadow: var(--shadow-lg);
-  animation: slideUp .25s ease;
-}
-
-@keyframes slideUp {
-  from {
-    transform: translateY(24px);
-    opacity: 0;
-  }
-
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-.modal-title {
-  font-size: 17px;
-  font-weight: 750;
-  color: #e7f0f7;
-  margin-bottom: 18px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.modal-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.modal-actions button {
-  flex: 1;
-  padding: 11px;
-}
-
-/* RESPONSIVIDADE */
-
-@media (max-width: 1100px) {
-  .main-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .main-grid > div:first-child {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 18px;
-    align-items: start;
-  }
-
-  .main-grid > div:first-child > .card[style] {
-    margin-top: 0 !important;
-  }
-}
-
-@media (max-width: 760px) {
-  .navbar {
-    align-items: flex-start;
-    padding: 13px 16px;
-  }
-
-  .nav-brand h1 {
-    font-size: 14px;
-  }
-
-  .nav-brand span {
-    font-size: 10px;
-  }
-
-  .logo-icon {
-    width: 40px;
-    height: 40px;
-    font-size: 20px;
-  }
-
-  .nav-user {
-    gap: 7px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-
-  .user-pill {
-    font-size: 10px;
-    padding: 6px 9px;
-  }
-
-  .btn-nav {
-    font-size: 11px;
-    padding: 7px 9px;
-  }
-
-  .container {
-    width: calc(100% - 28px);
-    margin: 18px auto 30px;
-  }
-
-  .stats-bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .stat-card {
-    padding: 14px 12px;
-    gap: 10px;
-  }
-
-  .stat-icon {
-    width: 40px;
-    height: 40px;
-    font-size: 19px;
-  }
-
-  .stat-value {
-    font-size: 23px;
-  }
-
-  .stat-label {
-    font-size: 10px;
-  }
-
-  .main-grid > div:first-child {
-    display: block;
-  }
-
-  .main-grid > div:first-child > .card[style] {
-    margin-top: 16px !important;
-  }
-
-  .card-header {
-    padding: 14px 15px;
-  }
-
-  .card-header h2 {
-    font-size: 12px;
-  }
-
-  .card-body {
-    padding: 15px;
-  }
-
-  .search-bar {
-    flex-direction: column;
-  }
-}
-
-@media (max-width: 430px) {
-  .navbar {
-    flex-direction: column;
-  }
-
-  .nav-user {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .stats-bar {
-    gap: 8px;
-  }
-
-  .stat-card {
-    padding: 12px 9px;
-  }
-
-  .stat-icon {
-    width: 35px;
-    height: 35px;
-  }
-
-  .entrada-tabs {
-    gap: 6px;
-  }
-
-  .tab-btn {
-    font-size: 10px;
-    padding: 9px 5px;
-  }
-
-  .modal-box {
-    padding: 20px;
-  }
-}
-
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap');
+
+    :root {
+      color-scheme: dark;
+
+      --bg: #0e0e10;
+      --surface: #151518;
+      --surface-2: #1c1c20;
+      --border: #2a2a30;
+      --ink: #0b0b0c;
+      --side: #09090a;
+
+      --primary: #d4222f;
+      --primary-dark: #b51a26;
+      --primary-light: rgba(212, 34, 47, 0.14);
+      --secondary: #ff6b75;
+      --lilac: #c9c9d1;
+      --rose: #ff8a92;
+
+      --success: #4cc38a;
+      --warning: #e8b45a;
+      --danger: #e5484d;
+      --risk-low: #4cc38a;
+      --risk-medium: #e8b45a;
+      --risk-high: #ff7a82;
+
+      --dark: #f5f5f6;
+      --white: #f5f5f6;
+      --slate-800: #151518;
+      --slate-700: #e4e4e7;
+      --slate-600: #bdbdc4;
+      --slate-500: #a3a3ac;
+      --slate-400: #8a8a94;
+      --slate-200: #2a2a30;
+      --slate-100: #1c1c20;
+
+      --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.25);
+      --shadow-md: 0 1px 0 rgba(255,255,255,0.03) inset, 0 8px 22px rgba(0,0,0,0.22);
+      --shadow-lg: 0 14px 34px rgba(0,0,0,0.45);
+      --font: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+      --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+
+    button, input, select { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+
+    /* ───────── Estrutura: menu lateral + área de trabalho ───────── */
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--slate-700);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 252px minmax(0, 1fr);
+      grid-template-rows: auto;
+      align-content: start;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+    /* ───────── Menu lateral ───────── */
+    .navbar {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: start;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--side);
+      color: var(--dark);
+      padding: 26px 16px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      border-right: 1px solid var(--border);
+      z-index: 50;
+    }
+
+    .navbar > * { position: relative; z-index: 1; }
+
+    /* batimento cardíaco: assinatura da marca, no rodapé do menu */
+    .navbar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 12px;
+      height: 18px;
+      pointer-events: none;
+      opacity: 0.5;
+      background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='18' viewBox='0 0 260 18'><path d='M0 12 H100 L106 12 L112 3 L120 17 L127 7 L132 12 H260' fill='none' stroke='%23d4222f' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'/></svg>") repeat-x left bottom;
+    }
+
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 0 8px 22px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--dark);
+    }
+
+    .logo-icon { width: 84px; height: 57px; flex-shrink: 0; }
+    .logo-icon svg { display: block; width: 100%; height: 100%; }
+
+    .nav-brand h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      line-height: 1.25;
+    }
+
+    .nav-brand span {
+      font-size: 12px;
+      display: block;
+      color: var(--slate-400);
+      font-weight: 400;
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    .nav-user {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      flex: 1;
+      margin-top: 22px;
+    }
+
+    .nav-user::before {
+      content: "Sessão";
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-400);
+      padding: 0 12px 8px;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--slate-700);
+      font-size: 13px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .user-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      flex-shrink: 0;
+    }
+
+    .btn-nav {
+      background: transparent;
+      color: var(--slate-600);
+      border: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-nav:hover { background: var(--surface-2); color: var(--dark); }
+    .btn-nav svg { width: 18px; height: 18px; flex-shrink: 0; opacity: 0.85; }
+
+    .btn-nav-danger {
+      margin-top: auto;
+      color: #ff8a92;
+      background: rgba(212, 34, 47, 0.1);
+    }
+
+    .btn-nav-danger:hover { background: rgba(212, 34, 47, 0.22); color: #ffd0d3; }
+
+    /* ───────── Área de trabalho ───────── */
+    .container {
+      grid-column: 2;
+      grid-row: 1;
+      width: 100%;
+      max-width: 1360px;
+      margin: 0;
+      padding: 40px 40px 56px;
+    }
+
+    .container::before {
+      content: "Almoxarifado e estoque";
+      display: block;
+      font-family: var(--serif);
+      font-size: 40px;
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--dark);
+      margin-bottom: 30px;
+    }
+
+    /* ───────── Indicadores ───────── */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--slate-600);
+    }
+
+    .stat-icon svg { width: 20px; height: 20px; display: block; }
+
+    .stat-icon.purple { color: var(--lilac); }
+    .stat-icon.green  { color: var(--success); background: rgba(76, 195, 138, 0.10); border-color: rgba(76, 195, 138, 0.3); }
+    .stat-icon.orange { color: var(--warning); background: rgba(232, 180, 90, 0.10); border-color: rgba(232, 180, 90, 0.3); }
+    .stat-icon.red    { color: var(--risk-high); background: rgba(212, 34, 47, 0.14); border-color: rgba(212, 34, 47, 0.45); }
+
+    .stat-value {
+      font-family: var(--mono);
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--dark);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--slate-400);
+      margin-top: 5px;
+    }
+
+    /* ───────── Grade principal ───────── */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 380px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* ───────── Cards ───────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-header h2 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.1px;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-body { padding: 24px; }
+
+    /* ───────── Aviso de estoque ───────── */
+    .alerta-estoque {
+      background: rgba(232, 180, 90, 0.08);
+      border: 1px solid rgba(232, 180, 90, 0.35);
+      border-left: 4px solid var(--warning);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #f0cf91;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .alerta-estoque svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--warning); }
+    .alerta-estoque strong { color: var(--dark); font-weight: 600; }
+
+    /* ───────── Formulário ───────── */
+    .form-group { margin-bottom: 18px; }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-600);
+      margin-bottom: 7px;
+    }
+
+    .form-group label small { font-weight: 400; color: var(--slate-400); }
+
+    .form-control,
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--dark);
+      background: var(--bg);
+      min-height: 42px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .form-control::placeholder,
+    .search-input::placeholder { color: var(--slate-400); opacity: 0.75; }
+
+    .form-control:hover,
+    .search-input:hover { border-color: #3d3d45; }
+
+    .form-control:focus,
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(212, 34, 47, 0.22);
+    }
+
+    select.form-control option { background: var(--surface); color: var(--dark); }
+
+    /* ───────── Botões ───────── */
+    .btn-full {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .btn-purple { background: var(--primary); color: #ffffff; }
+    .btn-purple:hover { background: #e5333f; }
+    .btn-purple:active { transform: translateY(1px); }
+
+    .btn-sm {
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-secondary { background: var(--surface-2); color: var(--slate-700); border-color: var(--border); }
+    .btn-secondary:hover { background: var(--primary-light); border-color: var(--primary); color: #ff8a92; }
+
+    .btn-success { background: var(--surface-2); color: var(--slate-700); border-color: var(--border); }
+    .btn-success:hover { background: var(--primary-light); border-color: var(--primary); color: #ff8a92; }
+
+    .btn-danger-sm { background: transparent; border-color: rgba(224, 86, 106, 0.4); color: #f0899a; }
+    .btn-danger-sm:hover { background: rgba(224, 86, 106, 0.16); border-color: var(--danger); color: #ffb3be; }
+
+    /* ───────── Abas ───────── */
+    .entrada-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 22px;
+      padding: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 9px 8px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--slate-400);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      text-align: center;
+    }
+
+    .tab-btn:hover { color: var(--dark); }
+
+    .tab-btn.active {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--dark);
+      box-shadow: inset 0 -2px 0 var(--primary);
+    }
+
+    /* ───────── Busca e filtros ───────── */
+    .search-bar { display: flex; gap: 10px; margin-bottom: 14px; }
+    .search-input { flex: 1; }
+
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+
+    .chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--slate-600);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .chip:hover { color: var(--dark); border-color: #3d3d45; }
+
+    .chip.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: #ff8a92;
+    }
+
+    /* ───────── Tabela de estoque ───────── */
+    .estoque-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 650px;
+    }
+
+    .estoque-table th {
+      background: var(--surface-2);
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-400);
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .estoque-table th:first-child { border-top-left-radius: 8px; }
+    .estoque-table th:last-child  { border-top-right-radius: 8px; }
+
+    .estoque-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 14px;
+      vertical-align: middle;
+      color: var(--slate-600);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .estoque-table tbody tr:last-child td { border-bottom: none; }
+    .estoque-table tbody tr:hover td { background: rgba(255, 255, 255, 0.03); }
+
+    .med-name { font-weight: 600; color: var(--dark); line-height: 1.25; }
+    .med-cat { font-size: 12px; color: var(--slate-400); }
+
+    .stock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .stock-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .stock-ok       { color: var(--risk-low); }
+    .stock-low      { color: var(--risk-medium); }
+    .stock-critical { color: var(--risk-high); }
+    .stock-empty    { color: var(--slate-400); }
+
+    .action-row { display: flex; gap: 6px; align-items: center; justify-content: flex-end; }
+
+    /* ───────── Histórico ───────── */
+    .hist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .hist-item:first-child { padding-top: 0; }
+    .hist-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .hist-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--slate-600);
+    }
+
+    .hist-icon svg { width: 17px; height: 17px; display: block; }
+
+    .hist-icon.entrada {
+      background: rgba(76, 195, 138, 0.10);
+      border-color: rgba(76, 195, 138, 0.3);
+      color: var(--success);
+    }
+
+    .hist-icon.remocao {
+      background: rgba(212, 34, 47, 0.14);
+      border-color: rgba(212, 34, 47, 0.45);
+      color: var(--risk-high);
+    }
+
+    .hist-info { flex: 1; min-width: 0; }
+    .hist-med { font-weight: 600; color: var(--dark); font-size: 14px; line-height: 1.25; }
+    .hist-sub { font-size: 12px; color: var(--slate-400); margin-top: 3px; }
+
+    .hist-qty-pos,
+    .hist-qty-neg {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .hist-qty-pos { color: var(--risk-low); }
+    .hist-qty-neg { color: var(--risk-high); }
+
+    /* ───────── Aviso (toast) ───────── */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      max-width: min(380px, calc(100vw - 32px));
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      color: var(--dark);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 200;
+      transform: translateY(120px);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast-success { border-left-color: var(--primary); }
+    .toast-error   { border-left-color: var(--danger); }
+    .toast-warning { border-left-color: var(--warning); }
+
+    /* ───────── Estado vazio ───────── */
+    .empty-state { text-align: center; padding: 40px 20px; color: var(--slate-400); font-size: 14px; }
+
+    /* ───────── Modal ───────── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 18px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: var(--shadow-lg);
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to   { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--dark);
+      margin-bottom: 20px;
+    }
+
+    .modal-actions { display: flex; gap: 10px; margin-top: 22px; }
+    .modal-actions button { flex: 1; padding: 11px; font-size: 13px; }
+
+    .modal-actions .btn-success {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .modal-actions .btn-success:hover { background: #e5333f; border-color: #e5333f; color: #ffffff; }
+
+    /* ───────── Responsivo ───────── */
+    @media (max-width: 1100px) {
+      .main-grid { grid-template-columns: minmax(0, 1fr); }
+
+      .main-grid > div:first-child {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+
+      .main-grid > div:first-child > .card[style] { margin-top: 0 !important; }
+    }
+
+    @media (max-width: 980px) {
+      body { grid-template-columns: 1fr; grid-template-rows: none; }
+
+      .navbar {
+        grid-column: 1;
+        grid-row: auto;
+        position: static;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 16px 34px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-brand { flex-direction: row; align-items: center; padding: 0; border-bottom: none; }
+      .nav-brand span { display: none; }
+      .logo-icon { width: 64px; height: 44px; }
+      .nav-user { flex-direction: row; flex-wrap: wrap; align-items: center; flex: none; margin: 0 0 0 auto; }
+      .nav-user::before { display: none; }
+      .btn-nav-danger { margin-top: 0; }
+
+      .container { grid-column: 1; grid-row: auto; padding: 24px 16px 40px; }
+      .container::before { font-size: 32px; margin-bottom: 22px; }
+    }
+
+    @media (max-width: 760px) {
+      .stats-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .stat-card { padding: 14px 12px; gap: 10px; }
+      .stat-icon { width: 38px; height: 38px; }
+      .stat-value { font-size: 22px; }
+      .stat-label { font-size: 11px; }
+
+      .main-grid > div:first-child { display: block; }
+      .main-grid > div:first-child > .card[style] { margin-top: 16px !important; }
+
+      .card-header { padding: 14px 16px; }
+      .card-header h2 { font-size: 14px; }
+      .card-body { padding: 16px; }
+
+      .search-bar { flex-direction: column; }
+    }
+
+    @media (max-width: 430px) {
+      .nav-user { width: 100%; margin-left: 0; justify-content: space-between; }
+      .tab-btn { font-size: 12px; padding: 9px 5px; }
+      .modal-box { padding: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
   </style>
 </head>
 
 <body>
 
-  <!-- ── NAVBAR ── -->
+  <!-- ── MENU LATERAL ── -->
   <header class="navbar">
     <div class="nav-brand">
-      <div class="logo-icon">📦</div>
+      <div class="logo-icon">
+        <svg viewBox="0 0 84 57" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M30 6 L34 2 H50 L54 6 V16 H68 L72 20 V36 L68 40 H54 V50 L50 54 H34 L30 50 V40 H16 L12 36 V20 L16 16 H30 Z" stroke="#f5f5f6" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M55.5 7 V15" stroke="#d4222f" stroke-width="2" stroke-linecap="round"/>
+          <path d="M28.5 41 V49" stroke="#d4222f" stroke-width="2" stroke-linecap="round"/>
+          <path d="M1 28 H35 L38 28 L42 15 L47 41 L51 23 L54 28 H83" stroke="#f5f5f6" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+      </div>
       <div>
         <h1>Hospital Pro — Almoxarifado</h1>
         <span>Gestão de Entrada e Controle de Estoque</span>
       </div>
     </div>
     <div class="nav-user">
-      <span class="user-pill" id="nomeUsuario">📦 Almoxarifado</span>
-      <a href="index.html" class="btn-nav">🚪 Sair</a>
+      <span class="user-pill" id="nomeUsuario">Almoxarifado</span>
+      <a href="index.html" class="btn-nav btn-nav-danger">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg> Sair
+      </a>
     </div>
   </header>
 
   <div class="container">
 
     <!-- ── ALERTA ── -->
-    <div class="alerta-estoque" id="alertaEstoque"
-     style="display:none">
-      ⚠️ <strong>Atenção:</strong> <span id="alertaTexto">
-        
-      </span>
+    <div class="alerta-estoque" id="alertaEstoque" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+      <div><strong>Atenção:</strong> <span id="alertaTexto"></span></div>
     </div>
 
-    <!-- ── STATS ── -->
+    <!-- ── INDICADORES ── -->
     <div class="stats-bar">
       <div class="stat-card">
-        <div class="stat-icon purple">📦</div>
+        <div class="stat-icon purple">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7.5L12 12.5l8.7-5M12 22V12.5"/></svg>
+        </div>
         <div>
           <div class="stat-value" id="statItens">—</div>
           <div class="stat-label">Tipos Cadastrados</div>
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon green">🟢</div>
+        <div class="stat-icon green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>
+        </div>
         <div>
           <div class="stat-value" id="statOk">—</div>
           <div class="stat-label">Estoque Normal</div>
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon orange">⚠️</div>
+        <div class="stat-icon orange">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+        </div>
         <div>
           <div class="stat-value" id="statBaixo">—</div>
-          <div class="stat-label">Estoque Baixo (MENOR QUE10)</div>
+          <div class="stat-label">Estoque Baixo (até 10)</div>
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon red">🚫</div>
+        <div class="stat-icon red">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+        </div>
         <div>
           <div class="stat-value" id="statZerado">—</div>
           <div class="stat-label">Zerados / Esgotados</div>
@@ -968,39 +827,32 @@ button {
       </div>
     </div>
 
-    <!-- ── MAIN GRID ── -->
+    <!-- ── GRADE PRINCIPAL ── -->
     <div class="main-grid">
 
       <!-- ─── COLUNA ESQUERDA: FORMULÁRIO ENTRADA ─── -->
       <div>
         <div class="card">
           <div class="card-header">
-            <h2>📥 Entrada de Medicamentos</h2>
+            <h2>Entrada de Medicamentos</h2>
           </div>
           <div class="card-body">
 
-            <!-- Tabs: Novo ou Repor -->
+            <!-- Abas: Novo ou Repor -->
             <div class="entrada-tabs">
-              <button class="tab-btn active" id="tabNovo" 
-              onclick="setTab('novo')">➕ Novo 
-              Medicamento</button>
-              <button class="tab-btn" id="tabRepor" onclick="setTab
-            ('repor')">📦 Repor Existente</button>
+              <button class="tab-btn active" id="tabNovo" onclick="setTab('novo')">Novo Medicamento</button>
+              <button class="tab-btn" id="tabRepor" onclick="setTab('repor')">Repor Existente</button>
             </div>
 
             <!-- PAINEL: Cadastrar Novo -->
             <div id="painelNovo">
               <div class="form-group">
                 <label for="emNome">Nome do Medicamento</label>
-                <input type="text" id="emNome" class="form-control" 
-                placeholder="Ex: Paracetamol 750mg"
-                  autocomplete="off">
+                <input type="text" id="emNome" class="form-control" placeholder="Ex: Paracetamol 750mg" autocomplete="off">
               </div>
               <div class="form-group">
-                <label for="emQtd">Quantidade
-                  <small>(unidades a adicionar)</small></label>
-                <input type="number" id="emQtd" class="form-control"
-                 value="10" min="1">
+                <label for="emQtd">Quantidade <small>(unidades a adicionar)</small></label>
+                <input type="number" id="emQtd" class="form-control" value="10" min="1">
               </div>
               <div class="form-group">
                 <label for="emUnidade">Tipo de Unidade</label>
@@ -1015,29 +867,22 @@ button {
               </div>
 
               <div class="form-group">
-                <label for="emCategoria">Categoria 
-                  Farmacológica</label>
+                <label for="emCategoria">Categoria Farmacológica</label>
                 <select id="emCategoria" class="form-control">
-                  <option value="Analgésico/Antipirético">
-                    Analgésico /
-                    Antipirético</option>
+                  <option value="Analgésico/Antipirético">Analgésico / Antipirético</option>
                   <option value="Antibiótico">Antibiótico</option>
-                  <option value="Anti-inflamatório">Anti-
-                    inflamatório</option>
+                  <option value="Anti-inflamatório">Anti-inflamatório</option>
                   <option value="Antialérgico">Antialérgico</option>
-                  <option value="Protetor Gástrico">Protetor 
-                    Gástrico</option>
-                  <option value="Antiespasmódico">
-                    Antiespasmódico</option>
+                  <option value="Protetor Gástrico">Protetor Gástrico</option>
+                  <option value="Antiespasmódico">Antiespasmódico</option>
                   <option value="Antiemético">Antiemético</option>
                   <option value="Solução">Solução</option>
-                  <option value="Vitamina/Suplemento">Vitamina /
-                    Suplemento</option>
+                  <option value="Vitamina/Suplemento">Vitamina / Suplemento</option>
                   <option value="Geral">Geral</option>
                 </select>
               </div>
               <button class="btn-full btn-purple" onclick="darEntrada()">
-                📥 Registrar Entrada no Estoque
+                Registrar Entrada no Estoque
               </button>
             </div>
 
@@ -1051,19 +896,14 @@ button {
               </div>
               <div class="form-group">
                 <label for="reporQtd">Quantidade a Adicionar</label>
-                <input type="number" id="reporQtd" 
-                class="form-control" value="10" min="1">
+                <input type="number" id="reporQtd" class="form-control" value="10" min="1">
               </div>
               <div class="form-group">
-                <label for="reporObs">Observação <small>
-                  (opcional)</small></label>
-                <input type="text" id="reporObs"
-                class="form-control" placeholder="Ex:
-                 Nota fiscal NF-001">
+                <label for="reporObs">Observação <small>(opcional)</small></label>
+                <input type="text" id="reporObs" class="form-control" placeholder="Ex: Nota fiscal NF-001">
               </div>
-              <button class="btn-full btn-purple"
-               onclick="reporEstoque()">
-                ➕ Adicionar ao Estoque Existente
+              <button class="btn-full btn-purple" onclick="reporEstoque()">
+                Adicionar ao Estoque Existente
               </button>
             </div>
 
@@ -1073,13 +913,11 @@ button {
         <!-- Histórico de Entradas -->
         <div class="card" style="margin-top:20px">
           <div class="card-header">
-            <h2>📋 Últimas Entradas Registradas</h2>
-            <button class="btn-sm btn-secondary" 
-            onclick="carregarHistoricoEntradas()">🔄</button>
+            <h2>Últimas Entradas Registradas</h2>
+            <button class="btn-sm btn-secondary" onclick="carregarHistoricoEntradas()">Atualizar</button>
           </div>
           <div class="card-body" id="historicoEntradas">
             <div class="empty-state">
-              <div class="empty-icon">📋</div>
               <p>Nenhuma entrada registrada ainda.</p>
             </div>
           </div>
@@ -1090,14 +928,13 @@ button {
       <div>
         <div class="card">
           <div class="card-header">
-            <h2>📊 Estoque Atual de Medicamentos</h2>
-            <button class="btn-sm btn-secondary" onclick="carregarEstoque()">🔄 Atualizar</button>
+            <h2>Estoque Atual de Medicamentos</h2>
+            <button class="btn-sm btn-secondary" onclick="carregarEstoque()">Atualizar</button>
           </div>
           <div class="card-body">
 
             <div class="search-bar">
-              <input type="text" class="search-input" id="buscaMed" placeholder="🔍 Buscar medicamento..."
-                oninput="filtrarTabela()">
+              <input type="text" class="search-input" id="buscaMed" placeholder="Buscar medicamento..." oninput="filtrarTabela()">
             </div>
 
             <div class="filter-chips" id="filterChips">
@@ -1119,7 +956,6 @@ button {
                   <tr>
                     <td colspan="5">
                       <div class="empty-state">
-                        <div class="empty-icon">⏳</div>
                         <p>Carregando...</p>
                       </div>
                     </td>
@@ -1138,7 +974,7 @@ button {
   <!-- Modal: Editar quantidade manualmente -->
   <div class="modal-overlay" id="modalEditar">
     <div class="modal-box">
-      <div class="modal-title">✏️ Editar Estoque</div>
+      <div class="modal-title">Editar estoque</div>
       <div class="form-group">
         <label id="modalMedNome" style="font-size:15px; color:var(--dark); margin-bottom:12px; display:block"></label>
         <label>Quantidade a adicionar (negativo para remover):</label>
@@ -1146,7 +982,7 @@ button {
       </div>
       <div class="modal-actions">
         <button class="btn-sm btn-secondary" style="padding:11px" onclick="fecharModal()">Cancelar</button>
-        <button class="btn-sm btn-success" style="padding:11px; flex:2" onclick="confirmarEdicao()">✅ Confirmar</button>
+        <button class="btn-sm btn-success" style="padding:11px; flex:2" onclick="confirmarEdicao()">Confirmar</button>
       </div>
     </div>
   </div>
@@ -1162,10 +998,14 @@ button {
     let editandoId = null;
     let historicoEntradas = [];
 
+    // Ícones de linha usados no histórico
+    const ICON_HIST_REPOSICAO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7.5L12 12.5l8.7-5M12 22V12.5"/></svg>';
+    const ICON_HIST_NOVO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+
     // Identificação do usuário logado
     const usuario = JSON.parse(localStorage.getItem("hospital_user") || "{}");
     if (usuario.nome) {
-      document.getElementById("nomeUsuario").textContent = "📦 " + usuario.nome;
+      document.getElementById("nomeUsuario").textContent = usuario.nome;
     }
 
     // ─────────────────────────────────────
@@ -1202,7 +1042,7 @@ button {
           renderizarTabela(data);
           verificarAlertas(data);
         })
-        .catch(() => showToast("❌ Erro ao carregar estoque.", "error"));
+        .catch(() => showToast("Erro ao carregar estoque.", "error"));
     }
 
     // ─────────────────────────────────────
@@ -1268,17 +1108,15 @@ button {
       if (q <= 10) return "stock-low";
       return "stock-ok";
     }
+    // O indicador de status agora é um ponto desenhado via CSS (stock-badge::before)
     function getStockIcon(q) {
-      if (q === 0) return "🚫";
-      if (q <= 5) return "🔴";
-      if (q <= 10) return "🟡";
-      return "🟢";
+      return "";
     }
 
     function renderizarTabela(data) {
       const tbody = document.getElementById("tabelaEstoque");
       if (!data || data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><div class="empty-icon">📭</div><p>Nenhum item encontrado.</p></div></td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><p>Nenhum item encontrado.</p></div></td></tr>`;
         return;
       }
       tbody.innerHTML = data.map(m => `
@@ -1289,17 +1127,17 @@ button {
       <td><div class="med-cat">${m.categoria || "—"}</div></td>
       <td>
         <span class="stock-badge ${getStockClass(m.quantidade)}">
-          ${getStockIcon(m.quantidade)} ${m.quantidade}
+          ${getStockIcon(m.quantidade)}${m.quantidade}
         </span>
       </td>
       <td style="color:var(--slate-500); font-size:13px">${m.unidade || "—"}</td>
       <td>
         <div class="action-row">
           <button class="btn-sm btn-success" onclick="abrirModalEditar(${m.id}, '${m.nome.replace(/'/g, "\\'")}', ${m.quantidade})">
-            ✏️ Editar
+            Editar
           </button>
           <button class="btn-sm btn-danger-sm" onclick="removerMedicamento(${m.id}, '${m.nome.replace(/'/g, "\\'")}')">
-            🗑️
+            Excluir
           </button>
         </div>
       </td>
@@ -1316,8 +1154,8 @@ button {
       const unidade = document.getElementById("emUnidade").value;
       const categoria = document.getElementById("emCategoria").value;
 
-      if (!nome) { showToast("⚠️ Digite o nome do medicamento.", "warning"); return; }
-      if (!qtd || qtd <= 0) { showToast("⚠️ Quantidade inválida.", "warning"); return; }
+      if (!nome) { showToast("Digite o nome do medicamento.", "warning"); return; }
+      if (!qtd || qtd <= 0) { showToast("Quantidade inválida.", "warning"); return; }
 
       fetch("/estoque", {
         method: "POST",
@@ -1326,8 +1164,8 @@ button {
       })
         .then(r => r.json())
         .then(data => {
-          if (data.erro) { showToast("❌ " + data.erro, "error"); return; }
-          showToast("✅ " + data.mensagem, "success");
+          if (data.erro) { showToast(data.erro, "error"); return; }
+          showToast(data.mensagem, "success");
           document.getElementById("emNome").value = "";
           document.getElementById("emQtd").value = "10";
 
@@ -1343,7 +1181,7 @@ button {
           renderizarHistorico();
           carregarEstoque();
         })
-        .catch(() => showToast("❌ Erro ao registrar entrada.", "error"));
+        .catch(() => showToast("Erro ao registrar entrada.", "error"));
     }
 
     // ─────────────────────────────────────
@@ -1364,8 +1202,8 @@ button {
       const id = document.getElementById("selReporMed").value;
       const qtd = parseInt(document.getElementById("reporQtd").value);
 
-      if (!id) { showToast("⚠️ Selecione um medicamento.", "warning"); return; }
-      if (!qtd || qtd <= 0) { showToast("⚠️ Quantidade inválida.", "warning"); return; }
+      if (!id) { showToast("Selecione um medicamento.", "warning"); return; }
+      if (!qtd || qtd <= 0) { showToast("Quantidade inválida.", "warning"); return; }
 
       const med = estoqueGlobal.find(m => m.id == id);
 
@@ -1376,7 +1214,7 @@ button {
       })
         .then(r => r.json())
         .then(data => {
-          showToast(`✅ +${qtd} ${data.medicamento.unidade} adicionados! Novo total: ${data.medicamento.quantidade}`, "success");
+          showToast(`+${qtd} ${data.medicamento.unidade} adicionados. Novo total: ${data.medicamento.quantidade}`, "success");
           document.getElementById("reporQtd").value = "10";
           document.getElementById("reporObs").value = "";
 
@@ -1391,7 +1229,7 @@ button {
           renderizarHistorico();
           carregarEstoque();
         })
-        .catch(() => showToast("❌ Erro ao repor estoque.", "error"));
+        .catch(() => showToast("Erro ao repor estoque.", "error"));
     }
 
     // ─────────────────────────────────────
@@ -1399,7 +1237,7 @@ button {
     // ─────────────────────────────────────
     function abrirModalEditar(id, nome, qtdAtual) {
       editandoId = id;
-      document.getElementById("modalMedNome").textContent = `💊 ${nome} — Estoque atual: ${qtdAtual}`;
+      document.getElementById("modalMedNome").textContent = `${nome} — Estoque atual: ${qtdAtual}`;
       document.getElementById("modalQtd").value = "10";
       document.getElementById("modalEditar").classList.add("open");
     }
@@ -1411,7 +1249,7 @@ button {
 
     function confirmarEdicao() {
       const qtd = parseInt(document.getElementById("modalQtd").value);
-      if (isNaN(qtd)) { showToast("⚠️ Digite um número válido.", "warning"); return; }
+      if (isNaN(qtd)) { showToast("Digite um número válido.", "warning"); return; }
 
       fetch(`/estoque/${editandoId}`, {
         method: "PATCH",
@@ -1421,11 +1259,11 @@ button {
         .then(r => r.json())
         .then(data => {
           const acao = qtd > 0 ? `+${qtd}` : `${qtd}`;
-          showToast(`✅ ${acao} ${data.medicamento.unidade}. Novo total: ${data.medicamento.quantidade}`, "success");
+          showToast(`${acao} ${data.medicamento.unidade}. Novo total: ${data.medicamento.quantidade}`, "success");
           fecharModal();
           carregarEstoque();
         })
-        .catch(() => showToast("❌ Erro ao atualizar.", "error"));
+        .catch(() => showToast("Erro ao atualizar.", "error"));
     }
 
     // ─────────────────────────────────────
@@ -1437,10 +1275,10 @@ button {
       fetch(`/estoque/${id}`, { method: "DELETE" })
         .then(r => r.json())
         .then(() => {
-          showToast(`🗑️ "${nome}" removido do estoque.`, "success");
+          showToast(`"${nome}" removido do estoque.`, "success");
           carregarEstoque();
         })
-        .catch(() => showToast("❌ Erro ao remover.", "error"));
+        .catch(() => showToast("Erro ao remover.", "error"));
     }
 
     // ─────────────────────────────────────
@@ -1453,17 +1291,17 @@ button {
     function renderizarHistorico() {
       const div = document.getElementById("historicoEntradas");
       if (historicoEntradas.length === 0) {
-        div.innerHTML = `<div class="empty-state"><div class="empty-icon">📋</div><p>Nenhuma entrada registrada nesta sessão.</p></div>`;
+        div.innerHTML = `<div class="empty-state"><p>Nenhuma entrada registrada nesta sessão.</p></div>`;
         return;
       }
       div.innerHTML = historicoEntradas.slice(0, 15).map(h => `
     <div class="hist-item">
       <div class="hist-icon ${h.tipo === 'reposicao' ? 'entrada' : 'entrada'}">
-        ${h.tipo === "reposicao" ? "📦" : "📥"}
+        ${h.tipo === "reposicao" ? ICON_HIST_REPOSICAO : ICON_HIST_NOVO}
       </div>
       <div class="hist-info">
         <div class="hist-med">${h.nome}</div>
-        <div class="hist-sub">🕐 ${h.hora} • 👤 ${h.responsavel} • ${h.tipo === "reposicao" ? "Reposição" : "Novo cadastro"}</div>
+        <div class="hist-sub">${h.hora} • ${h.responsavel} • ${h.tipo === "reposicao" ? "Reposição" : "Novo cadastro"}</div>
       </div>
       <div class="hist-qty-pos">+${h.qtd} ${h.unidade}</div>
     </div>
